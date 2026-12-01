@@ -90,6 +90,11 @@
     left: 50%; top: 0; right: auto; bottom: auto;
     width: 480px; height: 900px; transform-origin: top center;
   }
+  /* Google Drive's player needs ~360px of width or its controls get cut off.
+     Render it at 360×640 and scale it down to the card (see fitDrive below). */
+  .frame.drive:not(.landscape) iframe {
+    right: auto; bottom: auto; width: 360px; height: 640px; transform-origin: top left;
+  }
   .frame.linkcard {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
     text-decoration: none; border: 1px solid var(--line); transition: border-color .2s;
@@ -215,8 +220,8 @@ const CLIENTS = [
   { name: "PSG",          logo: "logos/psg.svg",         style: "crest", h: 44 },
   { name: "Adobe",        logo: "logos/adobe.svg",       style: "mono",  h: 28 },
   { name: "Fundmates",    logo: "logos/fundmates.svg",   style: "mono",  h: 18 },
-  { name: "oneday" },
-  { name: "9pandas" },
+  { name: "oneday",       logo: "logos/oneday.png",                      h: 24 },
+  { name: "9pandas",      logo: "logos/9pandas.png",                     h: 40 },
 ];
 
 const CONTACTS = {
@@ -332,6 +337,11 @@ const fitInstagram = new ResizeObserver(entries => entries.forEach(e => {
     `translateX(-50%) scale(${s}) translateY(-${IG_HEADER + 12}px)`;
 }));
 document.querySelectorAll(".frame.instagram").forEach(f => fitInstagram.observe(f));
+
+const fitDrive = new ResizeObserver(entries => entries.forEach(e => {
+  e.target.querySelector("iframe").style.transform = `scale(${e.contentRect.width / 360})`;
+}));
+document.querySelectorAll(".frame.drive:not(.landscape)").forEach(f => fitDrive.observe(f));
 
 
 const tg = CONTACTS.telegram.replace(/^@/, "");
