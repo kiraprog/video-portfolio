@@ -139,6 +139,8 @@
   .logos { gap: 22px 52px; }
   .logos img { height: var(--h, 24px); width: auto; display: block; opacity: .5; transition: opacity .25s; }
   .logos li:hover img { opacity: 1; }
+  .logos li:not(:has(img)) { color: #ededed80; font-size: 22px; letter-spacing: -.03em; }
+  .logos li:not(:has(img)):hover { color: var(--text); }
   .logos img.mono  { filter: brightness(0) invert(1); }       /* dark/colour wordmark -> white */
   .logos img.crest { filter: grayscale(1) brightness(1.4); }   /* club crests keep their detail */
 
@@ -213,8 +215,8 @@ const CLIENTS = [
   { name: "PSG",          logo: "logos/psg.svg",         style: "crest", h: 44 },
   { name: "Adobe",        logo: "logos/adobe.svg",       style: "mono",  h: 28 },
   { name: "Fundmates",    logo: "logos/fundmates.svg",   style: "mono",  h: 18 },
-  { name: "OneDay",       logo: "logos/oneday.png",                      h: 24 },
-  { name: "9pandas",      logo: "logos/9pandas-white.png",               h: 24 },
+  { name: "oneday" },
+  { name: "9pandas" },
 ];
 
 const CONTACTS = {
