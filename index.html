@@ -267,11 +267,10 @@ const SECTIONS = [
     subtitle: "Published on the club's official account",
     format: "vertical",
     videos: [
-      // Facebook blocks embedding these reels, so they show as link cards.
-      // To play them on the page: upload to Google Drive, put the Drive link in url
-      // and keep the Facebook link in source (shown as "Official post ↗").
-      { title: "FC Barcelona", note: "Official account", url: "https://www.facebook.com/reel/2968445880197215", linkOnly: true },
-      { title: "FC Barcelona", note: "Official account", url: "https://www.facebook.com/reel/1164835902961171", linkOnly: true },
+      // Facebook blocks embedding these reels, so the video plays from Drive
+      // and source links to the club's original post ("Official post ↗").
+      { title: "Predictions", note: "FC Barcelona", url: "https://drive.google.com/file/d/14clwEZZW-4klIbvkCgrM_8-hevpMn548/view", source: "https://www.facebook.com/reel/2968445880197215" },
+      { title: "Haircut",     note: "FC Barcelona", url: "https://drive.google.com/file/d/10dWNag6_IElkb8zmI-SQjuiblWBP9ZUL/view", source: "https://www.facebook.com/reel/1164835902961171" },
     ],
   },
   {
