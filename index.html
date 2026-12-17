@@ -116,6 +116,8 @@
   }
   .meta { padding: 14px 2px 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   .meta h3 { font-size: 14px; font-weight: 500; letter-spacing: -.01em; min-width: 0; }
+  .meta .source { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); text-decoration: none; margin-top: 4px; }
+  .meta .source:hover { color: var(--text); }
   .meta p { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 
   /* Contact */
@@ -261,6 +263,18 @@ const CONTACTS = {
    ===================================================================== */
 const SECTIONS = [
   {
+    title: "FC Barcelona",
+    subtitle: "Published on the club's official account",
+    format: "vertical",
+    videos: [
+      // Facebook blocks embedding these reels, so they show as link cards.
+      // To play them on the page: upload to Google Drive, put the Drive link in url
+      // and keep the Facebook link in source (shown as "Official post ↗").
+      { title: "FC Barcelona", note: "Official account", url: "https://www.facebook.com/reel/2968445880197215", linkOnly: true },
+      { title: "FC Barcelona", note: "Official account", url: "https://www.facebook.com/reel/1164835902961171", linkOnly: true },
+    ],
+  },
+  {
     title: "Sports stars",
     subtitle: "Vertical content with world-famous athletes",
     format: "vertical",
@@ -304,6 +318,9 @@ function parse(url) {
   if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/)))
     return { type: "instagram", label: "Instagram",
       src: `https://www.instagram.com/${m[1] === "p" ? "p" : "reel"}/${m[2]}/embed/` };
+  if ((m = url.match(/facebook\.com\/(?:reel\/|watch\/?\?v=|[\w.]+\/videos\/)(\d+)/)))
+    return { type: "facebook", label: "Facebook",
+      src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent("https://www.facebook.com/reel/" + m[1])}&show_text=false` };
   if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/)))
     return { type: "drive", label: "Drive",
       src: `https://drive.google.com/file/d/${m[1]}/preview` };
@@ -324,7 +341,7 @@ const card = (v, landscape) => {
         <span class="play">▶</span>
         <span class="watch">Watch on ${p.label} ↗</span>
       </a>
-      <div class="meta"><h3>${esc(v.title)}</h3>${v.note ? `<p>${esc(v.note)}</p>` : ""}</div>
+      <div class="meta"><h3>${esc(v.title)}</h3>${v.note ? `<p>${esc(v.note)}</p>` : ""}${v.source ? `<a class="source" href="${esc(v.source)}" target="_blank" rel="noopener">Official post ↗</a>` : ""}</div>
     </article>`;
   }
   if (!p) inner = `<div class="placeholder">${v.url ? "Unsupported link" : "Paste a YouTube, Instagram<br>or Google Drive link"}</div>`;
@@ -334,7 +351,7 @@ const card = (v, landscape) => {
       title="${esc(v.title)}"></iframe>`;
   return `<article class="card">
       <div class="frame ${p ? p.type : ""} ${landscape ? "landscape" : ""}">${inner}</div>
-      <div class="meta"><h3>${esc(v.title)}</h3>${v.note ? `<p>${esc(v.note)}</p>` : ""}</div>
+      <div class="meta"><h3>${esc(v.title)}</h3>${v.note ? `<p>${esc(v.note)}</p>` : ""}${v.source ? `<a class="source" href="${esc(v.source)}" target="_blank" rel="noopener">Official post ↗</a>` : ""}</div>
     </article>`;
 };
 
